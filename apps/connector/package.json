@@ -1,0 +1,23 @@
+{
+  "name": "@arena/connector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts --dev",
+    "start": "tsx src/index.ts",
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@arena/shared": "*",
+    "@arena/chess-engine": "*",
+    "@arena/agent-protocol": "*",
+    "@arena/match-engine": "*",
+    "ws": "^8.18.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.0",
+    "tsup": "^8.3.0"
+  }
+}

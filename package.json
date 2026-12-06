@@ -1,0 +1,29 @@
+{
+  "name": "ai-chess-arena",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install",
+    "dev": "concurrently -n connector,web -c cyan,magenta \"npm run dev -w @arena/connector\" \"npm run dev -w @arena/web\"",
+    "build": "npm run build -w @arena/web && npm run build -w @arena/connector",
+    "start": "node apps/connector/dist/connector.js",
+    "start:sim": "node apps/connector/dist/connector.js --simulation",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
